@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>„‘—Ê⁄ «· —Ã„… - 150 ﬂ·„…</title>
+    <style>
+        :root { --primary-color: #4a90e2; --secondary-color: #f39c12; --bg-color: #f8f9fa; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-color); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        #display-box { position: sticky; top: 20px; width: 90%; max-width: 500px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; font-size: 1.5rem; margin-bottom: 30px; border: 2px solid var(--primary-color); z-index: 1000; }
+        .container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 1000px; }
+        .word-card { background: white; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.3s; border: 1px solid #ddd; }
+        .word-card:hover { background-color: var(--primary-color); color: white; transform: translateY(-3px); }
+        .footer { margin-top: 50px; padding: 20px; width: 100%; text-align: center; border-top: 2px solid #eee; color: #555; }
+        .team-names { font-weight: bold; color: #333; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>ﬁ«„Ê” «·‹ 150 ﬂ·„… «· ›«⁄·Ì</h1>
+    <div id="display-box">«·„⁄‰Ï: <span id="target-word" style="color: var(--secondary-color); font-weight: bold;">...</span></div>
+
+    <div class="container" id="words-grid"></div>
+
+    <footer class="footer">
+        <h3>≈⁄œ«œ ›—Ìﬁ «·⁄„·:</h3>
+        <div class="team-names">
+            «·«”„ «·√Ê· - «·«”„ «·À«‰Ì - «·«”„ «·À«·À - «·«”„ «·—«»⁄
+        </div>
+    </footer>
+
+    <script>
+        // «·ﬂ·„«  «·‹ 150 (‰›” «·ﬁ«∆„… «·”«»ﬁ…)
+        const wordsData = {
+            "«·Êﬁ ": "Time", "”‰…": "Year", "ÌÊ„": "Day", "ÿ—Ìﬁ": "Way", "‘Ì¡": "Thing",
+            "—Ã·": "Man", "⁄«·„": "World", "ÕÌ«…": "Life", "Ìœ": "Hand", "Ã“¡": "Part",
+            "⁄Ì‰": "Eye", "„ﬂ«‰": "Place", "⁄„·": "Work", "√”»Ê⁄": "Week", "‰ﬁÿ…": "Point",
+            "ÕﬂÊ„…": "Government", "‘—ﬂ…": "Company", "⁄œœ": "Number", "„Ã„Ê⁄…": "Group", "„‘ﬂ·…": "Problem",
+            "ÕﬁÌﬁ…": "Fact", "›ﬂ—…": "Idea", "„‰ÿﬁ…": "Area", "ﬁ’…": "Story", "„«¡": "Water",
+            "√„": "Mother", "√»": "Father", "√Œ": "Brother", "√Œ ": "Sister", "ÿ›·": "Child",
+            "Õ»": "Love", "”·«„": "Peace", "√„·": "Hope", "’Õ…": "Health", "„«·": "Money",
+            "”Êﬁ": "Market", "„œ—”…": "School", "Ã«„⁄…": "University", "œ—”": "Lesson", "„⁄·„": "Teacher",
+            "ÿ«·»": "Student", "ﬂ «»": "Book", "ﬁ·„": "Pen", "Ê—ﬁ…": "Paper", "«„ Õ«‰": "Exam",
+            "„œÌ‰…": "City", "ﬁ—Ì…": "Village", "œÊ·…": "Country", "√—÷": "Earth", "‘„”": "Sun",
+            "ﬁ„—": "Moon", "‰Ã„": "Star", "»Õ—": "Sea", "‰Â—": "River", "Ã»·": "Mountain",
+            "‘Ã—…": "Tree", "Ê—œ…": "Flower", "ÕÌÊ«‰": "Animal", "ÿ⁄«„": "Food", "‘—«»": "Drink",
+            "„‰“·": "House", "€—›…": "Room", "»«»": "Door", "‰«›–…": "Window", "ﬂ—”Ì": "Chair",
+            "ÿ«Ê·…": "Table", "”—Ì—": "Bed", "”Ì«—…": "Car", "ÿ«∆—…": "Plane", "”›—": "Travel",
+            "”«⁄…": "Clock", "Â« ›": "Phone", "’Ê—…": "Picture", "„Ê”ÌﬁÏ": "Music", "·⁄»…": "Game",
+            "›Ê“": "Win", "Œ”«—…": "Loss", "”ƒ«·": "Question", "ÃÊ«»": "Answer", "„”«⁄œ…": "Help",
+            "ﬂ»Ì—": "Big", "’€Ì—": "Small", "ÿÊÌ·": "Long", "ﬁ’Ì—": "Short", "”—Ì⁄": "Fast",
+            "»ÿÌ¡": "Slow", "Ã„Ì·": "Beautiful", "ﬁ»ÌÕ": "Ugly", "ﬁÊÌ": "Strong", "÷⁄Ì›": "Weak",
+            "ÃœÌœ": "New", "ﬁœÌ„": "Old", "€‰Ì": "Rich", "›ﬁÌ—": "Poor", "”⁄Ìœ": "Happy",
+            "Õ“Ì‰": "Sad", "€«÷»": "Angry", "Œ«∆›": "Afraid", "Ã«∆⁄": "Hungry", "⁄ÿ‘«‰": "Thirsty",
+            "»«—œ": "Cold", "Õ«—": "Hot", "”Â·": "Easy", "’⁄»": "Difficult", "„„ﬂ‰": "Possible",
+            "Ì√ﬂ·": "Eat", "Ì‘—»": "Drink", "Ì‰«„": "Sleep", "Ì„‘Ì": "Walk", "Ì—ﬂ÷": "Run",
+            "Ìﬁ—√": "Read", "Ìﬂ »": "Write", "Ì”„⁄": "Hear", "Ì—Ï": "See", "Ì ﬂ·„": "Speak",
+            "Ì–Â»": "Go", "Ì√ Ì": "Come", "Ì⁄„·": "Work", "Ì·⁄»": "Play", "Ìœ—”": "Study",
+            "Ì⁄—›": "Know", "Ì›ﬂ—": "Think", "Ì‘⁄—": "Feel", "Ì⁄ÿÌ": "Give", "Ì√Œ–": "Take",
+            "Ì› Õ": "Open", "Ì€·ﬁ": "Close", "Ì‘ —Ì": "Buy", "Ì»Ì⁄": "Sell", "Ì”«⁄œ": "Help",
+            "Ì÷Õﬂ": "Laugh", "Ì»ﬂÌ": "Cry", "Ì‰ Ÿ—": "Wait", "Ì⁄Ì‘": "Live", "Ì„Ê ": "Die",
+            "√»Ì÷": "White", "√”Êœ": "Black", "√Õ„—": "Red", "√“—ﬁ": "Blue", "√Œ÷—": "Green",
+            "√’›—": "Yellow", "»— ﬁ«·Ì": "Orange", "»‰Ì": "Brown", "—„«œÌ": "Gray", "–Â»Ì": "Gold"
+        };
+
+        const grid = document.getElementById('words-grid');
+        const display = document.getElementById('target-word');
+
+        for (const [arabic, english] of Object.entries(wordsData)) {
+            const div = document.createElement('div');
+            div.className = 'word-card';
+            div.textContent = arabic;
+            div.onclick = () => { display.textContent = english; };
+            grid.appendChild(div);
+        }
+    </script>
+</body>
+</html>
